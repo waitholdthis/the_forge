@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Theme extensions                                                    */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Crisp UI typography — Inter with high-quality system fallbacks. */
+  --font-sans:
+    "Inter", "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo,
+    Consolas, monospace;
+
+  /* Extra-wide breakpoint used by the portfolio grid on big monitors. */
+  --breakpoint-3xl: 120rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base: deep-space shell                                              */
+/* ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-950 font-sans text-slate-300;
+  /* Subtle radial glow so the dashboard doesn't read as flat black. */
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, rgb(30 41 59 / 0.55), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(30 41 59 / 0.35), transparent 55%);
+  background-attachment: fixed;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11"; /* Inter alt glyphs */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Desktop-app feel: no rubber-band overscroll, no accidental text drag. */
+html {
+  overscroll-behavior: none;
+}
+
+::selection {
+  @apply bg-sky-500/30 text-slate-100;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbars: slim, dark, hover-brightening                           */
+/* ------------------------------------------------------------------ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme(--color-slate-700) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: theme(--color-slate-800);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: theme(--color-slate-600);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Form control polish inside the dark shell                           */
+/* ------------------------------------------------------------------ */
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath stroke='%2364748b' stroke-linecap='round' stroke-width='1.5' d='m1 1 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  padding-right: 1.5rem;
+}
+
+select option {
+  @apply bg-slate-900 text-slate-200;
+}
+
+textarea {
+  scrollbar-width: thin;
+}
